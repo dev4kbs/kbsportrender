@@ -1,17 +1,17 @@
 services:
-  - type: worker          # 백그라운드 프로세스 (웹서버 아님)
+  - type: web             # ← Web Service (무료 플랜)
     name: stream-sync
     runtime: python
     buildCommand: pip install -r requirements.txt
-    startCommand: python stream_sync.py
-    plan: free            # 무료 플랜
+    startCommand: python server.py
+    plan: free
 
     envVars:
       - key: NIMDA_URL
-        value: https://kbsport.page.gd/nimda.php   # ← 본인 주소
+        value: https://kbsport.page.gd/nimda.php
       - key: NIMDA_PW
-        value: admin1234                            # ← 본인 비밀번호
+        value: admin1234
       - key: SYNC_INTERVAL
-        value: "600"                                # 10분 (초 단위)
+        value: "600"
       - key: PYTHONUNBUFFERED
-        value: "1"                                  # 로그 실시간 출력
+        value: "1"
